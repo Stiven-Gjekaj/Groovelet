@@ -162,7 +162,7 @@ typedef NS_ENUM(NSInteger, GLSettingsSection) {
 
 - (NSString *)licences {
     NSMutableString *text = [NSMutableString string];
-    [text appendString:@"Groovelet is free software under the MIT licence.\n\n"
+    [text appendString:@"Groovelet is under the CC BY-NC 4.0 licence.\n\n"
                        @"It uses FFmpeg 7.1.1 under the LGPL 2.1. The app loads FFmpeg as the library "
                        @"libglffmpeg.dylib, which you can replace. The source of FFmpeg is at ffmpeg.org, and "
                        @"scripts/ffmpeg.sh in the repository of Groovelet builds it.\n\n"
