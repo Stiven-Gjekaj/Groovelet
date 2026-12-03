@@ -11,7 +11,7 @@ _Native UIKit, gapless, light on the A5 chip_
 ![Objective-C](https://img.shields.io/badge/objective--c-fb7a86?style=for-the-badge&logoColor=111111)
 ![FFmpeg](https://img.shields.io/badge/ffmpeg_7.1-f472b6?style=for-the-badge&logo=ffmpeg&logoColor=111111)
 ![Cydia](https://img.shields.io/badge/cydia-3a3a3a?style=for-the-badge&logoColor=111111)
-[![MIT licence](https://img.shields.io/badge/mit_licence-fde4ec?style=for-the-badge&logoColor=111111)](LICENSE)
+[![CC BY-NC licence](https://img.shields.io/badge/cc_by--nc_licence-fde4ec?style=for-the-badge&logoColor=111111)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/Stiven-Gjekaj/Groovelet?style=for-the-badge&label=release&labelColor=f5f1ec&color=f5f1ec)](https://github.com/Stiven-Gjekaj/Groovelet/releases/latest)
 [![Ko-fi](https://img.shields.io/badge/ko--fi-support_this_project-ffb347?style=for-the-badge&logo=ko-fi&logoColor=111111)](https://ko-fi.com/stivengjekaj)
 
@@ -188,6 +188,6 @@ If you find Groovelet useful, you can support its development here.
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). Groovelet uses FFmpeg under the LGPL 2.1 and the
+CC BY-NC 4.0. You can fork, change, and share it with credit, but not for a commercial purpose. See [LICENSE](LICENSE). Groovelet uses FFmpeg under the LGPL 2.1 and the
 Inter font under the SIL Open Font License 1.1. The texts are in
 [licenses/](licenses).

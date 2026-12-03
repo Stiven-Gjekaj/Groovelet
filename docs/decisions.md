@@ -14,7 +14,8 @@ Each entry gives the reason. The owner made these choices on 2026-10-17.
   jailbroken phone: they can be in any format, and no sync is necessary.
 - **The app does not use the network**, except for the Wi-Fi upload page on
   the local network. It reads no online metadata and does no scrobbling.
-- **The repository is public.** The licence is MIT.
+- **The repository is public.** The licence is CC BY-NC 4.0. The owner changed it
+  from MIT on 2026-12-03.
 
 ## Identity
 
@@ -81,7 +82,7 @@ Each entry gives the reason. The owner made these choices on 2026-10-17.
   AAC path uses the hardware, so it saves the battery.
 - **FLAC, Opus, Ogg Vorbis, APE, and WavPack use FFmpeg.** The build is
   FFmpeg 7.1, LGPL only, with only the audio decoders and demuxers. It ships
-  as a dylib inside the app, so that the MIT licence of the app stays clean.
+  as a dylib inside the app, so that the licence of the app stays clean.
 - **Hi-res files are resampled** to the rate of the output.
 - **The FFmpeg build holds only audio** (0.2, 2026-10-17). It has the
   demuxers flac, ogg, ape, wv, and matroska, the decoders flac, opus, vorbis,
