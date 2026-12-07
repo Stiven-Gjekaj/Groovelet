@@ -14,8 +14,8 @@ Each entry gives the reason. The owner made these choices on 2026-10-17.
   jailbroken phone: they can be in any format, and no sync is necessary.
 - **The app does not use the network**, except for the Wi-Fi upload page on
   the local network. It reads no online metadata and does no scrobbling.
-- **The repository is public.** The licence is CC BY-NC 4.0. The owner changed it
-  from MIT on 2026-12-03.
+- **The repository is public.** The licence is GPL-3.0-or-later. The owner changed it
+  from MIT on 2026-12-07.
 
 ## Identity
 
