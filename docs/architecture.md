@@ -54,6 +54,7 @@ src/core/      code with no UIKit. The tests run it on the Mac and on the phone.
   GLScanner      makes the index agree with the files
   GLM3U          reads M3U playlists
   GLPlayQueue    the queue, shuffle, and repeat
+  GLRestoreGuard skips a restore after one that did not end
   GLRenderer     joins the tracks with no gap
   GLReplayGain   the gain factor and the gain decoder
   GLArtCache     the copies of the art

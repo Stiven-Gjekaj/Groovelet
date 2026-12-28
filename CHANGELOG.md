@@ -1,5 +1,14 @@
 # Changelog
 
+## Not released
+
+- The app uses much less memory when it makes the copies of large album art.
+- A damaged saved queue or place does not stop the app at the start.
+- When the app stops during the start, the next start does not load the last
+  queue. The start after that one tries again.
+- The last track and its place stay when the sound output is not ready, or
+  when the app goes to the back during the start.
+
 ## 1.0.2 (2026-10-18)
 
 - The length of an MP3 file comes from its Xing, Info, or VBRI header. iOS

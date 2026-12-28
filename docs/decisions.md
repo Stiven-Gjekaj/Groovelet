@@ -123,6 +123,18 @@ Each entry gives the reason. The owner made these choices on 2026-10-17.
   from the main thread, and the restore 0.96 seconds at the start, also
   away from the main thread. The app saves on each new track, at a pause,
   when it goes to the back, and each 15 seconds during play.
+- **A saved state must never stop the app.** The restore ignores each value of
+  the wrong type, and a time that is not in the track. When the sound output
+  does not open, the current track stays, and the app does not try the other
+  tracks.
+- **A launch that stops during the restore makes the next launch skip it.** The
+  file `restoring` in the support directory marks a restore. The app removes it
+  after 10 seconds, or when it goes to the back. The launch after a skipped
+  restore tries again, because the cause can be gone. The files of the queue
+  stay until the owner plays something else.
+- **Each copy of the art has its own autorelease pool.** The blocks of a busy
+  queue do not free their objects between them. On a Mac (2026-12-28), 24 FLAC
+  files with a picture of 5.8 MB held 139 MB without the pool and 10 MB with it.
 
 Version 1.0 has these features:
 
