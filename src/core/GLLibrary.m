@@ -51,6 +51,8 @@ static NSString *const GLTrackColumns =
         _ignoreArticles = YES;
         if (sqlite3_open(path.fileSystemRepresentation, &_db) != SQLITE_OK || ![self migrate]) {
             sqlite3_close(_db);
+            // dealloc runs after this, and must not close the database again.
+            _db = NULL;
             return nil;
         }
     }

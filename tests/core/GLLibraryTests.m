@@ -150,3 +150,11 @@ GL_TEST(test_library_removes_the_rows_of_a_folder) {
     GL_EQUAL([removed sortedArrayUsingSelector:@selector(compare:)], (@[ @"Rock/1.mp3", @"Rock/A/2.mp3" ]));
     GL_EQUAL([[library allTracks] valueForKey:@"path"], (@[ @"Rocker/3.mp3" ]));
 }
+
+GL_TEST(test_library_does_not_open_a_damaged_database) {
+    NSString *path = [GLTestTemporaryDirectory() stringByAppendingPathComponent:@"l.sqlite"];
+    NSMutableData *data = [NSMutableData dataWithLength:8192];
+    memset(data.mutableBytes, 0x5A, data.length);
+    GL_EXPECT([data writeToFile:path atomically:YES]);
+    GL_EXPECT([[GLLibrary alloc] initWithPath:path] == nil);
+}
