@@ -417,6 +417,9 @@ NSString *const GLPlaybackDidChangeNotification = @"GLPlaybackDidChange";
 }
 
 - (void)save {
+    // The app can go to the back before the restore ends. The queue is empty
+    // then, and the files hold the state that the restore reads.
+    if (!self.queueChanged && !self.queue.currentEntry) return;
     // The queue is large and changes less often than the place, so it has its
     // own file.
     if (self.queueChanged) {
