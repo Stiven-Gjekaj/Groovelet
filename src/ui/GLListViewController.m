@@ -132,7 +132,9 @@
 - (void)playbackChanged {
     for (NSIndexPath *path in self.tableView.indexPathsForVisibleRows) {
         GLTrackCell *cell = (GLTrackCell *)[self.tableView cellForRowAtIndexPath:path];
-        [self configureCell:cell forItem:self.sections[path.section][path.row]];
+        // The table has no cell for a row that it did not lay out yet. The art
+        // of a row crashes without a layer.
+        if (cell) [self configureCell:cell forItem:self.sections[path.section][path.row]];
     }
 }
 
