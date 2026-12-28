@@ -1,6 +1,6 @@
 # Changelog
 
-## Not released
+## 1.0.3 (2026-12-28)
 
 - The app uses much less memory when it makes the copies of large album art.
 - A damaged saved queue or place does not stop the app at the start.
