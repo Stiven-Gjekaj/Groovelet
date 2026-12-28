@@ -70,7 +70,8 @@ typedef NS_ENUM(NSInteger, GLRepeatMode) {
 // write, and a keyed archive of 10000 tracks is not.
 - (NSDictionary *)state;
 // A queue from a state. `lookup` gives the track of a path, or nil for a file
-// that is gone. The entries of the files that are gone are dropped.
+// that is gone. The entries of the files that are gone are dropped. The state
+// comes from a file, so it can be damaged. A value of the wrong type is ignored.
 + (instancetype)queueWithState:(NSDictionary *)state lookup:(GLTrack *(^)(NSString *path))lookup;
 
 @end

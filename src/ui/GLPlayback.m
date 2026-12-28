@@ -431,11 +431,12 @@ NSString *const GLPlaybackDidChangeNotification = @"GLPlaybackDidChange";
     NSString *placePath = [self placePath];
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
         NSData *data = [NSData dataWithContentsOfFile:queuePath];
-        NSMutableDictionary *state = data ? [[NSPropertyListSerialization propertyListWithData:data
-                                                options:NSPropertyListMutableContainers format:NULL error:NULL]
-                                               mutableCopy] : nil;
+        // The files can be damaged. The queue ignores the values that are wrong.
+        id saved = data ? [NSPropertyListSerialization propertyListWithData:data options:NSPropertyListImmutable
+                                                                     format:NULL error:NULL] : nil;
         NSDictionary *place = [NSDictionary dictionaryWithContentsOfFile:placePath];
-        if (![state isKindOfClass:[NSDictionary class]] || ![state[@"paths"] count]) return;
+        if (![saved isKindOfClass:[NSDictionary class]]) return;
+        NSMutableDictionary *state = [saved mutableCopy];
         if (place[@"index"]) state[@"index"] = place[@"index"];
         NSMutableDictionary *tracks = [NSMutableDictionary dictionary];
         for (GLTrack *track in [[GLLibrary shared] allTracks]) tracks[track.path] = track;

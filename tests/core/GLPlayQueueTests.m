@@ -163,3 +163,35 @@ GL_TEST(test_queue_removes_deleted_tracks_and_moves_on_from_the_current_one) {
     GL_EXPECT([queue removeEntriesWithPaths:[NSSet setWithObject:@"a.mp3"]]);
     GL_EQUAL_INT(queue.index, NSNotFound);
 }
+
+GL_TEST(test_queue_ignores_the_wrong_values_of_a_damaged_state) {
+    NSArray *paths = @[ @"a.mp3", @"b.mp3" ];
+    NSArray *states = @[
+        @[ @"not a dictionary", @0 ],
+        @{ @"paths": @"text" },
+        @{ @"paths": @5, @"index": @0 },
+        @{ @"index": @3 },
+    ];
+    for (id state in states) {
+        GLPlayQueue *queue = [GLPlayQueue queueWithState:state lookup:GLLookup];
+        GL_EQUAL_INT(queue.entries.count, 0);
+        GL_EXPECT(queue.currentEntry == nil);
+    }
+    states = @[
+        @{ @"paths": paths, @"source": @"text" },
+        @{ @"paths": paths, @"source": @[ @"x", @[] ] },
+        @{ @"paths": paths, @"source": @[ @-1, @99 ] },
+        @{ @"paths": paths, @"index": @[ @1 ] },
+        @{ @"paths": paths, @"index": @-9 },
+        @{ @"paths": paths, @"shuffle": @[], @"repeat": @{} },
+        @{ @"paths": paths, @"repeat": @77 },
+        @{ @"paths": @[ @"a.mp3", @7, @[], @"b.mp3" ] },
+    ];
+    for (id state in states) {
+        GLPlayQueue *queue = [GLPlayQueue queueWithState:state lookup:GLLookup];
+        GL_EQUAL(GLTitles(queue.entries), (@[ @"a", @"b" ]));
+        GL_EQUAL(queue.currentEntry.track.title, @"a");
+        GL_EQUAL_INT(queue.repeat, GLRepeatOff);
+        GL_EXPECT(!queue.shuffle);
+    }
+}

@@ -206,15 +206,26 @@
     };
 }
 
+// The number in a value of a saved state, or 0 when it is not a number.
+static NSInteger GLStateInteger(id value) {
+    return [value isKindOfClass:[NSNumber class]] ? [value integerValue] : 0;
+}
+
+// The list in a value of a saved state, or nil when it is not a list.
+static NSArray *GLStateArray(id value) {
+    return [value isKindOfClass:[NSArray class]] ? value : nil;
+}
+
 + (instancetype)queueWithState:(NSDictionary *)state lookup:(GLTrack *(^)(NSString *path))lookup {
     GLPlayQueue *queue = [GLPlayQueue new];
-    NSArray *paths = state[@"paths"];
-    NSInteger index = [state[@"index"] integerValue];
+    if (![state isKindOfClass:[NSDictionary class]]) return queue;
+    NSArray *paths = GLStateArray(state[@"paths"]);
+    NSInteger index = GLStateInteger(state[@"index"]);
     // The new place of each old place. A file that is gone has no place.
     NSMutableArray *places = [NSMutableArray arrayWithCapacity:paths.count];
     GLQueueEntry *current = nil;
     for (NSUInteger i = 0; i < paths.count; i++) {
-        GLTrack *track = lookup(paths[i]);
+        GLTrack *track = [paths[i] isKindOfClass:[NSString class]] ? lookup(paths[i]) : nil;
         if (!track) {
             [places addObject:[NSNull null]];
             continue;
@@ -224,13 +235,15 @@
         [queue.list addObject:entry];
         if ((NSInteger)i == index) current = entry;
     }
-    for (NSNumber *place in state[@"source"]) {
+    for (NSNumber *place in GLStateArray(state[@"source"])) {
+        if (![place isKindOfClass:[NSNumber class]]) continue;
         id entry = place.unsignedIntegerValue < places.count ? places[place.unsignedIntegerValue] : nil;
         if ([entry isKindOfClass:[GLQueueEntry class]]) [queue.sourceOrder addObject:entry];
     }
     if (queue.sourceOrder.count != queue.list.count) queue.sourceOrder = [queue.list mutableCopy];
-    queue->_shuffle = [state[@"shuffle"] boolValue];
-    queue->_repeat = [state[@"repeat"] integerValue];
+    queue->_shuffle = GLStateInteger(state[@"shuffle"]) != 0;
+    NSInteger repeat = GLStateInteger(state[@"repeat"]);
+    queue->_repeat = repeat >= GLRepeatOff && repeat <= GLRepeatOne ? repeat : GLRepeatOff;
     queue.index = current ? [queue.list indexOfObjectIdenticalTo:current] : (queue.list.count ? 0 : NSNotFound);
     return queue;
 }
