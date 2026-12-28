@@ -195,3 +195,21 @@ GL_TEST(test_queue_ignores_the_wrong_values_of_a_damaged_state) {
         GL_EXPECT(!queue.shuffle);
     }
 }
+
+GL_TEST(test_queue_reads_only_a_time_that_is_in_the_track) {
+    GL_EXPECT([GLPlayQueue timeOfPlace:@{ @"time": @12.5 } duration:60] == 12.5);
+    GL_EXPECT([GLPlayQueue timeOfPlace:@{ @"time": @12.5 } duration:0] == 12.5);
+    NSArray *places = @[
+        @[ @"not a dictionary" ],
+        @{},
+        @{ @"time": @[ @1 ] },
+        @{ @"time": @"12" },
+        @{ @"time": @-1 },
+        @{ @"time": @61 },
+        @{ @"time": @(NAN) },
+        @{ @"time": @(INFINITY) },
+    ];
+    for (id place in places) GL_EXPECT([GLPlayQueue timeOfPlace:place duration:60] == 0);
+    GL_EXPECT([GLPlayQueue timeOfPlace:nil duration:60] == 0);
+    GL_EXPECT([GLPlayQueue timeOfPlace:@{ @"time": @1e18 } duration:0] == 0);
+}

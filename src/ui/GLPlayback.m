@@ -443,7 +443,7 @@ NSString *const GLPlaybackDidChangeNotification = @"GLPlaybackDidChange";
         GLPlayQueue *queue = [GLPlayQueue queueWithState:state lookup:^GLTrack *(NSString *path) {
             return tracks[path];
         }];
-        double time = [place[@"time"] doubleValue];
+        double time = [GLPlayQueue timeOfPlace:place duration:queue.currentEntry.track.duration];
         dispatch_async(dispatch_get_main_queue(), ^{
             // A play that the owner started during the load wins.
             if (self.player.currentItem || !queue.currentEntry) return;

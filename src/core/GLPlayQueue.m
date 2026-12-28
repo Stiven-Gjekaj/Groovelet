@@ -216,6 +216,17 @@ static NSArray *GLStateArray(id value) {
     return [value isKindOfClass:[NSArray class]] ? value : nil;
 }
 
++ (double)timeOfPlace:(NSDictionary *)place duration:(double)duration {
+    if (![place isKindOfClass:[NSDictionary class]]) return 0;
+    NSNumber *value = place[@"time"];
+    if (![value isKindOfClass:[NSNumber class]]) return 0;
+    double time = value.doubleValue;
+    // No track is longer than a week.
+    double limit = duration > 0 ? duration : 7 * 24 * 3600;
+    // A time that is not a number fails this test also.
+    return time >= 0 && time <= limit ? time : 0;
+}
+
 + (instancetype)queueWithState:(NSDictionary *)state lookup:(GLTrack *(^)(NSString *path))lookup {
     GLPlayQueue *queue = [GLPlayQueue new];
     if (![state isKindOfClass:[NSDictionary class]]) return queue;

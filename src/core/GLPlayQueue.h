@@ -73,5 +73,8 @@ typedef NS_ENUM(NSInteger, GLRepeatMode) {
 // that is gone. The entries of the files that are gone are dropped. The state
 // comes from a file, so it can be damaged. A value of the wrong type is ignored.
 + (instancetype)queueWithState:(NSDictionary *)state lookup:(GLTrack *(^)(NSString *path))lookup;
+// The time in a saved place, in seconds. A time that is not a number, or that is
+// not in a track of `duration` seconds, gives 0. A duration of 0 is not known.
++ (double)timeOfPlace:(NSDictionary *)place duration:(double)duration;
 
 @end
