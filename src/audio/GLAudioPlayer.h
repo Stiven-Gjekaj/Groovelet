@@ -30,8 +30,11 @@
 
 // Starts `item` at `seconds`. With `paused`, it gets ready and waits for
 // resume. `gain` multiplies the samples, for ReplayGain. Returns NO if the
-// file does not open.
+// file does not open, or if the sound output does not open.
 - (BOOL)playItem:(id)item path:(NSString *)path gain:(double)gain atTime:(double)seconds paused:(BOOL)paused;
+// YES when the last playItem: returned NO because of the sound output. The file
+// is good then, and another file does not play either.
+@property (nonatomic, readonly) BOOL outputFailed;
 // Sets the track that follows the current one. nil removes it.
 - (void)setNextItem:(id)item path:(NSString *)path gain:(double)gain;
 - (void)pause;

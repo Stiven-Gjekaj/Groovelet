@@ -20,6 +20,8 @@ NSString *const GLPlaybackDidChangeNotification = @"GLPlaybackDidChange";
 // YES while the player starts an entry because of a command, not because the
 // track before it ended.
 @property (nonatomic) BOOL manualStart;
+// The time where the current entry waits, after the sound output did not open.
+@property (nonatomic) double waitTime;
 @property (nonatomic, strong) NSDate *sleepDate;
 @property (nonatomic) BOOL sleepAtEndOfTrack;
 @property (nonatomic, strong) NSTimer *sleepTimer;
@@ -55,7 +57,7 @@ NSString *const GLPlaybackDidChangeNotification = @"GLPlaybackDidChange";
 }
 
 - (double)currentTime {
-    return self.player.currentItem ? self.player.currentTime : 0;
+    return self.player.currentItem ? self.player.currentTime : self.waitTime;
 }
 
 - (double)duration {
@@ -192,8 +194,10 @@ NSString *const GLPlaybackDidChangeNotification = @"GLPlaybackDidChange";
     return factor;
 }
 
-// Starts the current entry. A file that does not open is skipped.
+// Starts the current entry. A file that does not open is skipped. When the sound
+// output does not open, the entry stays and waits for the play button.
 - (void)startCurrentAtTime:(double)seconds paused:(BOOL)paused {
+    self.waitTime = 0;
     NSUInteger tries = self.queue.entries.count;
     while (self.queue.currentEntry && tries-- > 0) {
         GLQueueEntry *entry = self.queue.currentEntry;
@@ -202,6 +206,11 @@ NSString *const GLPlaybackDidChangeNotification = @"GLPlaybackDidChange";
                                       atTime:seconds paused:paused];
         self.manualStart = NO;
         if (started) return;
+        if (self.player.outputFailed) {
+            GLLog(@"cannot open the sound output for %@", entry.track.path);
+            self.waitTime = seconds;
+            break;
+        }
         GLLog(@"cannot open %@", entry.track.path);
         GLQueueEntry *next = self.queue.entryForNext;
         if (!next) break;
@@ -221,7 +230,7 @@ NSString *const GLPlaybackDidChangeNotification = @"GLPlaybackDidChange";
 
 - (void)play {
     if (!self.player.currentItem) {
-        [self startCurrentAtTime:0 paused:NO];
+        [self startCurrentAtTime:self.waitTime paused:NO];
         return;
     }
     [self.player resume];

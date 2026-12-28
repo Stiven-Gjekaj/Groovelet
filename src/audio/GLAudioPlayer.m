@@ -22,6 +22,7 @@ enum { GLBufferCount = 4, GLBufferFrames = 8192 };
 @property (nonatomic, strong) NSMapTable *paths;
 @property (nonatomic, strong) NSMapTable *gains;
 @property (nonatomic) BOOL interrupted;
+@property (nonatomic) BOOL outputFailed;
 @property (nonatomic) NSUInteger nextToken;
 // The start frame of the play that the clock last saw.
 @property (nonatomic) int64_t currentStartFrame;
@@ -154,6 +155,7 @@ static id<GLDecoder> GLOpenWithGain(NSString *path, double gain) {
 }
 
 - (BOOL)playItem:(id)item path:(NSString *)path gain:(double)gain atTime:(double)seconds paused:(BOOL)paused {
+    self.outputFailed = NO;
     id<GLDecoder> decoder = GLOpenWithGain(path, gain);
     if (!decoder) return NO;
     [self.durations removeAllObjects];
@@ -169,7 +171,10 @@ static id<GLDecoder> GLOpenWithGain(NSString *path, double gain) {
     self.currentStartFrame = 0;
     self.currentTime = seconds;
     self.duration = decoder.duration;
-    if (![self makeQueue]) return NO;
+    if (![self makeQueue]) {
+        self.outputFailed = YES;
+        return NO;
+    }
     [self startTimer];
     if (paused) {
         self.playing = NO;
