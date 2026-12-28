@@ -63,6 +63,9 @@ extern NSString *const GLPlaybackDidChangeNotification;
 // Loads the queue and the place of the last run, away from the main thread.
 // The player waits at the place, paused.
 - (void)restore;
+// The app goes to the back or ends in good order. Saves, and ends the guard of
+// the restore.
+- (void)leave;
 // Writes the queue and the place. The app calls it when it goes to the back.
 - (void)save;
 

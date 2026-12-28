@@ -56,11 +56,11 @@
 }
 
 - (void)applicationDidEnterBackground:(UIApplication *)application {
-    [[GLPlayback shared] save];
+    [[GLPlayback shared] leave];
 }
 
 - (void)applicationWillTerminate:(UIApplication *)application {
-    [[GLPlayback shared] save];
+    [[GLPlayback shared] leave];
 }
 
 - (void)applicationDidBecomeActive:(UIApplication *)application {

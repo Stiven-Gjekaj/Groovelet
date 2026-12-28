@@ -6,6 +6,7 @@
 #import "GLLog.h"
 #import "GLPaths.h"
 #import "GLReplayGain.h"
+#import "GLRestoreGuard.h"
 #import "GLSettings.h"
 
 NSString *const GLPlaybackDidChangeNotification = @"GLPlaybackDidChange";
@@ -15,6 +16,7 @@ NSString *const GLPlaybackDidChangeNotification = @"GLPlaybackDidChange";
 @property (nonatomic, strong) GLAudioPlayer *player;
 @property (nonatomic) BOOL queueChanged;
 @property (nonatomic, strong) NSTimer *saveTimer;
+@property (nonatomic, strong) GLRestoreGuard *restoreGuard;
 @property (nonatomic, strong) MPMediaItemArtwork *artwork;
 @property (nonatomic, copy) NSString *artworkKey;
 // YES while the player starts an entry because of a command, not because the
@@ -412,6 +414,10 @@ NSString *const GLPlaybackDidChangeNotification = @"GLPlaybackDidChange";
     return [GLSupportDirectory() stringByAppendingPathComponent:@"place.plist"];
 }
 
+- (NSString *)restoreMarkPath {
+    return [GLSupportDirectory() stringByAppendingPathComponent:@"restoring"];
+}
+
 - (void)saveIfPlaying {
     if (self.playing) [self save];
 }
@@ -438,7 +444,21 @@ NSString *const GLPlaybackDidChangeNotification = @"GLPlaybackDidChange";
     [place writeToFile:[self placePath] atomically:YES];
 }
 
+- (void)leave {
+    [self save];
+    [self.restoreGuard end];
+}
+
 - (void)restore {
+    self.restoreGuard = [[GLRestoreGuard alloc] initWithPath:[self restoreMarkPath]];
+    if (![self.restoreGuard begin]) {
+        // The files stay, so that the launch after this one can try again.
+        GLLog(@"skip the restore, because the app stopped during the last one");
+        return;
+    }
+    // The art and the lists still load after the restore. When the app runs 10
+    // seconds later, the launch is good.
+    [self.restoreGuard performSelector:@selector(end) withObject:nil afterDelay:10];
     NSString *queuePath = [self queuePath];
     NSString *placePath = [self placePath];
     dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
