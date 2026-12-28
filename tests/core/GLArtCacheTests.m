@@ -1,6 +1,7 @@
 // Tests of GLArtCache with images that the tests draw.
 
 #import <ImageIO/ImageIO.h>
+#include <malloc/malloc.h>
 #import "GLArtCache.h"
 #import "GLTagBuilder.h"
 #import "GLTest.h"
@@ -73,4 +74,31 @@ GL_TEST(test_art_cache_remembers_an_album_with_no_art) {
     GL_EXPECT([cache thumbnailForKey:@"none" audioPath:song pixels:88] != nil);
     [cache clear];
     GL_EQUAL_INT([[NSFileManager defaultManager] contentsOfDirectoryAtPath:directory error:NULL].count, 0);
+}
+
+// The bytes that malloc gave out and that nobody freed.
+static size_t GLBytesInUse(void) {
+    malloc_statistics_t statistics;
+    malloc_zone_statistics(NULL, &statistics);
+    return statistics.size_in_use;
+}
+
+GL_TEST(test_art_cache_lets_go_of_the_picture_of_each_file) {
+    // A large picture, as a FLAC file can hold. ImageIO reads the PNG and
+    // ignores the bytes after its end.
+    NSMutableData *picture = [GLColorPNG(100, 100) mutableCopy];
+    [picture increaseLengthBy:4 * 1024 * 1024];
+    NSString *song = GLWriteFile(@"large.flac", @[ GLFLACFile(@[ @[ @6, GLFLACPictureBody(3, picture) ] ]) ]);
+    GLArtCache *cache = [[GLArtCache alloc] initWithDirectory:GLTestTemporaryDirectory()];
+    // A queue does not empty its pool between two blocks. This pool does the same.
+    @autoreleasepool {
+        GL_EXPECT([cache thumbnailForKey:@"first" audioPath:song pixels:88] != nil);
+        size_t before = GLBytesInUse();
+        for (int i = 0; i < 8; i++) {
+            NSString *key = [NSString stringWithFormat:@"album %d", i];
+            GL_EXPECT([cache thumbnailForKey:key audioPath:song pixels:88] != nil);
+        }
+        size_t after = GLBytesInUse();
+        GL_EXPECT(after < before + 4 * 1024 * 1024);
+    }
 }

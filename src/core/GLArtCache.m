@@ -149,12 +149,18 @@ static CGImageRef GLDecodeArt(NSData *data, size_t pixels) {
     NSFileManager *files = [NSFileManager defaultManager];
     if ([files fileExistsAtPath:jpeg]) return jpeg;
     if ([files fileExistsAtPath:none]) return nil;
-    NSData *art = [self originalArtForAudioPath:path];
-    CGImageRef decoded = art ? GLDecodeArt(art, pixels) : NULL;
-    CGImageRef square = decoded ? GLSquareImage(decoded, pixels, blur) : NULL;
-    BOOL written = square && GLWriteJPEG(square, jpeg);
-    if (decoded) CGImageRelease(decoded);
-    if (square) CGImageRelease(square);
+    BOOL written = NO;
+    // The picture in a file can have many megabytes. A dispatch queue keeps
+    // the pictures of all its blocks until it is idle, and iOS then stops the
+    // app because of its memory. This pool frees each picture at once.
+    @autoreleasepool {
+        NSData *art = [self originalArtForAudioPath:path];
+        CGImageRef decoded = art ? GLDecodeArt(art, pixels) : NULL;
+        CGImageRef square = decoded ? GLSquareImage(decoded, pixels, blur) : NULL;
+        written = square && GLWriteJPEG(square, jpeg);
+        if (decoded) CGImageRelease(decoded);
+        if (square) CGImageRelease(square);
+    }
     if (written) return jpeg;
     // Remember that the album has no art, so that the next call is fast.
     [[NSData data] writeToFile:none atomically:NO];
