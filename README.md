@@ -12,7 +12,7 @@ _Native UIKit, gapless, light on the A5 chip_
 ![FFmpeg](https://img.shields.io/badge/ffmpeg_7.1-f472b6?style=for-the-badge&logo=ffmpeg&logoColor=111111)
 ![Cydia](https://img.shields.io/badge/cydia-3a3a3a?style=for-the-badge&logoColor=111111)
 [![GPL-3.0 licence](https://img.shields.io/badge/gpl--3.0_licence-fde4ec?style=for-the-badge&logoColor=111111)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/Stiven-Gjekaj/Groovelet?style=for-the-badge&label=release&labelColor=f5f1ec&color=f5f1ec)](https://github.com/Stiven-Gjekaj/Groovelet/releases/latest)
+[![Release](https://img.shields.io/github/v/release/ZeroWarnings/Groovelet?style=for-the-badge&label=release&labelColor=f5f1ec&color=f5f1ec)](https://github.com/ZeroWarnings/Groovelet/releases/latest)
 [![Ko-fi](https://img.shields.io/badge/ko--fi-support_this_project-ffb347?style=for-the-badge&logo=ko-fi&logoColor=111111)](https://ko-fi.com/stivengjekaj)
 
 <p align="center">
@@ -104,7 +104,7 @@ Version 1.0.0 was checked on an iPhone 4S with iOS 6.1.3.
 You need an iPhone, iPod touch, or iPad with iOS 6 and a jailbreak.
 
 1. Download the `.deb` file from the
-   [latest release](https://github.com/Stiven-Gjekaj/Groovelet/releases/latest).
+   [latest release](https://github.com/ZeroWarnings/Groovelet/releases/latest).
 2. Copy it to the phone, for example with `scp` to `/tmp/`.
 3. On the phone, as root: `dpkg -i /tmp/io.github.stivengjekaj.groovelet_*.deb`.
 

@@ -34,7 +34,7 @@ The README author can copy these lines.
     ![FFmpeg](https://img.shields.io/badge/ffmpeg_7.1-f472b6?style=for-the-badge&logo=ffmpeg&logoColor=111111)
     ![Cydia](https://img.shields.io/badge/cydia-3a3a3a?style=for-the-badge&logoColor=111111)
     [![MIT licence](https://img.shields.io/badge/mit_licence-fde4ec?style=for-the-badge&logoColor=111111)](LICENSE)
-    [![Release](https://img.shields.io/github/v/release/Stiven-Gjekaj/Groovelet?style=for-the-badge&label=release&labelColor=f5f1ec&color=f5f1ec)](https://github.com/Stiven-Gjekaj/Groovelet/releases/latest)
+    [![Release](https://img.shields.io/github/v/release/ZeroWarnings/Groovelet?style=for-the-badge&label=release&labelColor=f5f1ec&color=f5f1ec)](https://github.com/ZeroWarnings/Groovelet/releases/latest)
     [![Ko-fi](https://img.shields.io/badge/ko--fi-support_this_project-ffb347?style=for-the-badge&logo=ko-fi&logoColor=111111)](https://ko-fi.com/stivengjekaj)
 
 The badge colours in order: `ffb347`, `ff6b4a`, `fb7a86`, `f472b6`, `3a3a3a`,
