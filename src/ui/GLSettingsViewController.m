@@ -156,7 +156,7 @@ typedef NS_ENUM(NSInteger, GLSettingsSection) {
                                                                                              text:[self licences]]
                                              animated:YES];
     } else if (indexPath.section == GLSectionAbout && indexPath.row == 2) {
-        [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"https://github.com/Stiven-Gjekaj/Groovelet"]];
+        [[UIApplication sharedApplication] openURL:[NSURL URLWithString:@"https://github.com/ZeroWarnings/Groovelet"]];
     }
 }
 
